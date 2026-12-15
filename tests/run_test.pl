@@ -348,7 +348,7 @@ sub generate_cfg {
         $sed{$k} = $v;
     }
 
-    tie my @ui, 'Tie::File', File::Spec->catfile($out_dir, "PCSX2_ui.ini") or die "Fail to tie $!\n";
+    tie my @ui, 'Tie::File', File::Spec->catfile($out_dir, "PCSX2.ini") or die "Fail to tie $!\n";
     for (@ui) {
         foreach my $option (keys(%sed)) {
             my $v = $sed{$option};
@@ -356,15 +356,6 @@ sub generate_cfg {
         }
     }
     untie @ui;
-
-    tie my @vm, 'Tie::File', File::Spec->catfile($out_dir, "PCSX2_vm.ini") or die "Fail to tie $!\n";
-    for (@vm) {
-        foreach my $option (keys(%sed)) {
-            my $v = $sed{$option};
-            s/$option=.*/$option=$v/;
-        }
-    }
-    untie @vm;
 
     # Disable sound emulation (avoid spurious "ALSA lib pcm.c:7843:(snd_pcm_recover) underrun occurred")
     tie my @spu, 'Tie::File', File::Spec->catfile($out_dir, "SPU2.ini") or die "Fail to tie $!\n";
